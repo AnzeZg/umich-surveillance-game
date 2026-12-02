@@ -120,4 +120,7 @@ export const DIAG = {
     { look: 2, route: [[19, 13.5], [26, 17], [34, 21], [40, 24.5]], speed: 30 },
     { look: 3, route: [[56, 26], [33, 26]], speed: 34 },
   ],
+
+  /** Home tiles of the squirrels; each wanders on the grass nearby. */
+  squirrels: [[6, 16], [11, 20], [25, 14], [21, 21], [40, 21], [47, 13], [52, 19], [20, 30], [39, 7]],
 };

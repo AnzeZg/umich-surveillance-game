@@ -13,7 +13,7 @@
  *
  * Modes (scene data `mode`):
  *   'play'   normal play (default)
- *   'title'  backdrop for the title screen: the camera drifts over the Diag
+ *   'title'  backdrop for the title screen: a still view of the Diag
  *   'replay' the ending: the camera zooms out and systems/ending.js takes over
  */
 
@@ -22,6 +22,7 @@ import { TILE, renderGround } from '../art/ground.js';
 import { makeBuildingTexture, WALL_H } from '../art/buildings.js';
 import { Player } from '../entities/Player.js';
 import { Npc } from '../entities/Npc.js';
+import { Squirrel } from '../entities/Squirrel.js';
 import { SecurityCamera } from '../entities/SecurityCamera.js';
 import { EnforcementCar } from '../entities/EnforcementCar.js';
 import { content, fmt } from '../content.js';
@@ -40,6 +41,9 @@ import { showHud } from '../ui/hud.js';
 const TOP = 100000;
 const WALL_DECOR = -4000;
 const FLOOR_DECOR = -6000;
+
+/** Where the camera rests on the title screen (world pixels, top-left corner). */
+const TITLE_VIEW = { x: 64, y: 144 };
 
 export class WorldScene extends Phaser.Scene {
   constructor() { super('World'); }
@@ -66,6 +70,7 @@ export class WorldScene extends Phaser.Scene {
     this.interactables = [];
     this.securityCameras = [];
     this.npcs = [];
+    this.squirrels = [];
     this.markers = [];
     this.gates = {};
     this.exits = [];
@@ -84,6 +89,7 @@ export class WorldScene extends Phaser.Scene {
     this.addTileObjects(map);
     map.objects.forEach(o => this.addObject(o));
     (map.npcs ?? []).forEach(cfg => this.npcs.push(new Npc(this, cfg)));
+    (map.squirrels ?? []).forEach(([x, y], i) => this.squirrels.push(new Squirrel(this, x, y, i)));
 
     const spawn = this.spawnPoints[this.spawnKey] ?? this.spawnPoints.start ?? this.spawnPoints.entrance;
     this.player = new Player(this, spawn.x, spawn.y);
@@ -101,8 +107,7 @@ export class WorldScene extends Phaser.Scene {
       this.player.setVisible(false);
       this.player.locked = true;
       if (this.mode === 'title') {
-        cam.setScroll(0, 9 * TILE);
-        this.tweens.add({ targets: cam, scrollX: W - 480, duration: 45000, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+        cam.setScroll(TITLE_VIEW.x, TITLE_VIEW.y);
       } else {
         cam.centerOn(this.player.x, this.player.y);
         playEnding(this);
@@ -464,6 +469,7 @@ export class WorldScene extends Phaser.Scene {
 
   update(time, delta) {
     this.npcs.forEach(n => n.update(time, delta));
+    this.squirrels.forEach(sq => sq.update(delta));
     if (this.mode !== 'play') return;
     this.player.update(time, delta);
 

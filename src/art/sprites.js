@@ -266,6 +266,54 @@ function makeMisc(scene) {
 }
 
 /**
+ * Squirrels, facing right (the game flips them to face left). Each pose is a
+ * 10x9 grid that gets a 1-pixel outline. T tail, B body, W belly, E ear,
+ * K eye, N nose.
+ */
+const SQUIRREL_POSES = {
+  sit: [
+    'TT........',
+    'TTT.......',
+    'TTT...EE..',
+    '.TT..BBBB.',
+    '.TT.BBBKBN',
+    '..TBBBBBB.',
+    '..TBBWBB..',
+    '...BBWBB..',
+    '...BB.BB..',
+  ],
+  hop: [
+    '..........',
+    'TT........',
+    'TTT....EE.',
+    '.TTBBBBBBB',
+    '..BBBBBBKN',
+    '..BBWWBBB.',
+    '..B.B..B..',
+    '..........',
+    '..........',
+  ],
+};
+
+/** Fox squirrel (orange-brown) and gray squirrel. */
+const SQUIRREL_COLORS = [
+  { T: '#8c5230', B: '#b06a3a', W: '#e8c9a0', E: '#8c5230', K: PAL.ink, N: '#3a2a20', k: PAL.ink },
+  { T: '#6b6f78', B: '#8f939c', W: '#e3e0d8', E: '#6b6f78', K: PAL.ink, N: '#3a3a40', k: PAL.ink },
+];
+
+function makeSquirrels(scene) {
+  SQUIRREL_COLORS.forEach((colors, i) => {
+    for (const [pose, rows] of Object.entries(SQUIRREL_POSES)) {
+      const outlined = withOutline(rows, 'k');
+      makeTexture(scene, `squirrel${i}_${pose}`, outlined[0].length, outlined.length + 1, ctx => {
+        ellipse(ctx, 6, outlined.length - 1, 4, 1, PAL.shadow);
+        drawGrid(ctx, outlined, colors);
+      });
+    }
+  });
+}
+
+/**
  * Redraw the player in the outfit picked on the title screen.
  * Removes the old textures and walk animations, then makes new ones.
  */
@@ -299,6 +347,7 @@ export function generateSprites(scene) {
   makeCar(scene, 'car_blue', '#4f7fbf', '#3a6196');
   makeCar(scene, 'car_cream', '#e8dcc0', '#c7b893');
   makeBlockM(scene);
+  makeSquirrels(scene);
   makeMisc(scene);
   generateFurniture(scene);
   generateInteriors(scene);
