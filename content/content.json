@@ -1,0 +1,700 @@
+{
+  "_readme": "ALL game text lives here. See CONTENT_GUIDE.md before editing. Facts come only from GAME_DESIGN / ViziBLUE. Items marked needsReview were drafted by the developer and must be checked by the team (see REVIEW_CHECKLIST.md).",
+
+  "ui": {
+    "gameTitle": "A Day in Your Data Trail",
+    "notDisclosed": "❓ Not disclosed",
+    "sourceLinkLabel": "Read more on ViziBLUE",
+    "saveButton": "Save to Data Log",
+    "cameraFictionNote": "Camera positions in this game are made up. U-M does not publish camera locations.",
+    "footer": "A student project for SI 332 (Privacy and Surveillance) at the University of Michigan. Not an official U-M tool.",
+    "footerLinkLabel": "Visit ViziBLUE",
+    "footerLink": "https://safecomputing.umich.edu/viziblue",
+    "predictionCorrect": "Correct! +50",
+    "predictionWrong": "Not quite.",
+    "decoyCorrect": "Good eye! Nothing is collected here. +75",
+    "decoyWrong": "Actually, nothing is collected here.",
+    "controlKicker": "⭐ CONTROL POINT · something you can do",
+    "controlAlready": "✓ Already found",
+    "controlContinue": "Nice! ▶",
+    "startToast": "⌨️ Arrow keys / WASD to walk · E or Space to interact · L for the Data Log",
+    "clockToast": "🕘 {time} · {objective}",
+    "closeLabel": "Close",
+    "dataLog": {
+      "button": "📒 LOG",
+      "title": "📒 Data Log",
+      "subtitle": "Every way your data was collected today. Click a card to read it again.",
+      "groups": {
+        "active": "ACTIVE · you did something",
+        "passive": "PASSIVE · just being there",
+        "decoy": "DECOY · nothing collected",
+        "control": "CONTROL ⭐ · things you can do"
+      },
+      "unknownTitle": "???",
+      "starsTitle": "⭐ Things you can do",
+      "starHintFound": "Look for the ⭐ button near: {title}",
+      "starHintUnknown": "Find its data point first.",
+      "back": "◀ Back to Data Log"
+    },
+    "dayEnd": {
+      "kicker": "🌙 {time}",
+      "title": "End of the day",
+      "text": "You found {found} of {total} data points and {stars} of {starsTotal} ⭐ things you can do.",
+      "endButton": "End the day ▶",
+      "keepButton": "Keep exploring"
+    },
+    "demo": {
+      "badge": "DEMO · 1–9 jump to a time · 0 end of day",
+      "jumpToast": "⏩ Demo: jumped to {time}"
+    }
+  },
+
+  "interactions": {
+    "_note": "Prompts (\"E  Use laptop\"), speech bubbles and small messages. {name} and {ap} are filled in by the game.",
+    "enterBuilding": "Enter {name}",
+    "interiorComingSoon": "🚪 {name} is closed right now.",
+    "wifiToast": "📶 Connected to access point — {ap}",
+    "laptop": { "label": "Use laptop" },
+    "keycard": {
+      "label": "Tap key card",
+      "toast": "🔑 Beep! The door unlocks.",
+      "blocked": "🔒 This door needs your key card."
+    },
+    "package": {
+      "label": "Pick up a package",
+      "staffLine": "Package for you!",
+      "again": "📦 No more packages for you today."
+    },
+    "diningSwipe": {
+      "label": "Get your MCard swiped",
+      "staffLine": "MCard, please!",
+      "toast": "💳 You're in. Enjoy your meal!",
+      "blocked": "🛑 Get your MCard swiped at the entrance first."
+    },
+    "food": {
+      "label": "Grab some food",
+      "toasts": {
+        "salad": "🥗 A fresh salad.",
+        "pizza": "🍕 A slice of pizza.",
+        "grill": "🍔 A burger from the grill.",
+        "default": "🍽️ Lunch time!"
+      }
+    },
+    "bus": {
+      "label": "Wait for the bus",
+      "again": "🚌 No ID or card swipe needed. Hop on!"
+    },
+    "enforcement": {
+      "toast": "🚓 A parking enforcement car is driving through the lot…",
+      "scanLabel": "PLATE"
+    },
+    "kiosk": { "label": "Read the info kiosk" },
+    "seat": { "label": "Take your seat", "profLine": "Welcome back, everyone!" },
+    "checkout": {
+      "label": "Check out a book",
+      "staffLine": "Checking this one out?",
+      "again": "📖 You already checked out a book today.",
+      "choiceKicker": "📖 YOUR LIBRARY ACCOUNT · Settings",
+      "choiceQuestion": "Save my checkout history?",
+      "choiceOptions": ["Yes", "No"],
+      "choiceToast": "📖 Save checkout history: {choice}"
+    },
+    "print": {
+      "label": "Print your essay",
+      "docName": "Essay_final_v3.pdf",
+      "toast": "🖨️ Printed \"{doc}\""
+    },
+    "recSignup": {
+      "label": "Sign up and sign the waiver",
+      "staffLine": "Waiver first, please!",
+      "toast": "✍️ All signed up. The gym is open!",
+      "again": "🏋️ You're already signed up.",
+      "blocked": "🛑 Sign up at the front desk first."
+    },
+    "workout": {
+      "label": "Work out",
+      "toasts": {
+        "treadmill": "🏃 A quick run on the treadmill.",
+        "bike": "🚴 Ten minutes on the bike.",
+        "weights": "🏋️ A few sets with the weights.",
+        "default": "💪 Nice workout!"
+      }
+    },
+    "bed": { "label": "Go to sleep (end the day)" }
+  },
+
+  "laptop": {
+    "_note": "The laptop screen. Each app opens a simple mock window (game text, not facts). cardId = the data point discovered the first time you open it. availableFrom = a time from the schedule; before that the app is locked.",
+    "title": "Your laptop",
+    "hint": "Click an app, or press its number.",
+    "closeLabel": "Close laptop",
+    "backLabel": "◀ Desktop",
+    "apps": {
+      "canvas": {
+        "name": "Canvas",
+        "icon": "📚",
+        "color": "#b8453a",
+        "cardId": "canvas",
+        "heading": "Dashboard",
+        "lines": ["📘 SI 332: Privacy and Surveillance", "📄 This week's reading (PDF)", "🎬 Lecture video", "📝 Essay due Friday"]
+      },
+      "wolverine-access": {
+        "name": "Wolverine Access",
+        "icon": "🎓",
+        "color": "#1f3a6b",
+        "cardId": "wolverine-access",
+        "heading": "Student Business",
+        "lines": ["📅 Class schedule", "📊 Grades", "📜 Unofficial transcript", "👤 Personal information"]
+      },
+      "um-gpt": {
+        "name": "UM-GPT",
+        "icon": "🤖",
+        "color": "#6a538c",
+        "cardId": "um-gpt",
+        "availableFrom": "7:00 PM",
+        "lockedText": "Homework with the AI assistant comes later. Come back tonight (7:00 PM).",
+        "heading": "New chat",
+        "lines": ["You: Can you help me outline my essay?", "📎 Essay_final_v3.pdf"]
+      },
+      "mivideo": {
+        "name": "MiVideo",
+        "icon": "🎬",
+        "color": "#2f6f8f",
+        "cardId": "lecture-video-survey",
+        "heading": "Lecture recordings",
+        "lines": ["▶ SI 332: Today's lecture (recording)", "▶ SI 332: Last week's lecture (recording)"]
+      },
+      "qualtrics": {
+        "name": "Qualtrics",
+        "icon": "📝",
+        "color": "#3f8f4f",
+        "cardId": "lecture-video-survey",
+        "heading": "Class survey",
+        "lines": ["How clear was today's lecture?", "○ Very clear   ○ Somewhat   ○ Not clear", "[ Submit ]"]
+      }
+    }
+  },
+
+  "_scheduleNote": "The clock moves to the next time block when every step of the current one is done. Steps done early count later. \"goal\" ids are used by the game code: DON'T CHANGE them (you can change \"label\"). Known goals: app:<laptop app id>, package, leave:dorm, enter:<building id>, lunch, checkout, print, workout, bus.",
+  "schedule": [
+    { "time": "8:00 AM", "objective": "Wake up and check your classes", "where": "Dorm room → laptop (Canvas, Wolverine Access)",
+      "steps": [{ "goal": "app:canvas", "label": "Open Canvas" }, { "goal": "app:wolverine-access", "label": "Open Wolverine Access" }] },
+    { "time": "8:45 AM", "objective": "Leave the dorm, pick up a package", "where": "Front desk, dorm door",
+      "steps": [{ "goal": "package", "label": "Pick up your package" }, { "goal": "leave:dorm", "label": "Head outside" }] },
+    { "time": "9:00 AM", "objective": "Walk across the Diag to class", "where": "Outdoors (cameras, Wi-Fi)",
+      "steps": [{ "goal": "enter:classroom", "label": "Go into the Classroom Building" }] },
+    { "time": "10:00 AM", "objective": "Attend lecture", "where": "Classroom building → laptop (Canvas, lecture video, survey)",
+      "steps": [{ "goal": "app:mivideo", "label": "Watch the lecture video" }, { "goal": "app:qualtrics", "label": "Fill out the class survey" }] },
+    { "time": "12:00 PM", "objective": "Get lunch", "where": "Dining hall (MCard swipe)",
+      "steps": [{ "goal": "lunch", "label": "Get food at the Dining Hall" }] },
+    { "time": "2:00 PM", "objective": "Study, borrow a book, print an assignment", "where": "Library (checkout, printer)",
+      "steps": [{ "goal": "checkout", "label": "Borrow a book" }, { "goal": "print", "label": "Print your essay" }] },
+    { "time": "4:00 PM", "objective": "Work out", "where": "Rec center",
+      "steps": [{ "goal": "workout", "label": "Work out at the Rec Center" }] },
+    { "time": "5:30 PM", "objective": "Check the bus", "where": "Bus stop, parking lot",
+      "steps": [{ "goal": "bus", "label": "Wait for the bus" }] },
+    { "time": "7:00 PM", "objective": "Back home: homework with an AI assistant", "where": "Dorm room → laptop (UM-GPT / Gemini)",
+      "steps": [{ "goal": "app:um-gpt", "label": "Open UM-GPT on your dorm laptop" }] },
+    { "time": "9:00 PM", "objective": "End of day", "where": "Final summary and replay",
+      "steps": [] }
+  ],
+
+  "buildings": {
+    "dorm":      { "name": "Residence Hall",     "wifiAccessPoint": "Residence Hall, Floor 1" },
+    "library":   { "name": "Library",            "wifiAccessPoint": "Library, Floor 2" },
+    "classroom": { "name": "Classroom Building", "wifiAccessPoint": "Classroom Building, Lecture Room" },
+    "dining":    { "name": "Dining Hall",        "wifiAccessPoint": "Dining Hall, Floor 1" },
+    "rec":       { "name": "Rec Center",         "wifiAccessPoint": "Rec Center, Front Desk" }
+  },
+
+  "dataPoints": [
+    {
+      "id": "dorm-keycard",
+      "number": 1,
+      "type": "active",
+      "category": "Housing",
+      "place": "dorm",
+      "icon": "🔑",
+      "title": "Dorm Key Card Door",
+      "collected": "Your key card and PIN information, plus your room placement, communication logs, change requests and any contract violation records.",
+      "why": "Running housing: room assignments, contracts and building management.",
+      "shared": "Housing system providers. Names and room assignments can be given to the U.S. Census Bureau when it requests them.",
+      "kept": "notDisclosed",
+      "notes": ["ViziBLUE lists \"key card and PIN information\" but does not say whether each door swipe is logged."],
+      "canDo": [],
+      "sources": ["https://safecomputing.umich.edu/viziblue/student-housing-data"],
+      "hint": "The dorm door seems to know who you are…",
+      "prediction": {
+        "question": "Can Housing share your name and room assignment with a government agency?",
+        "options": ["Yes", "No"],
+        "answer": "Yes",
+        "explain": "Yes: the U.S. Census Bureau, when it requests them."
+      }
+    },
+    {
+      "id": "package-pickup",
+      "number": 2,
+      "type": "active",
+      "category": "Housing",
+      "place": "dorm",
+      "icon": "📦",
+      "title": "Front Desk Package Pickup",
+      "collected": "Records of your package deliveries.",
+      "why": null,
+      "shared": "Housing also works with outside companies, such as storage/shipping, renter's insurance, and fridge/microwave rental providers.",
+      "kept": "notDisclosed",
+      "notes": [],
+      "canDo": [],
+      "sources": ["https://safecomputing.umich.edu/viziblue/student-housing-data"],
+      "hint": "Someone at the front desk is keeping track…",
+      "prediction": {
+        "question": "Does Housing keep a record of your package deliveries?",
+        "options": ["Yes", "No"],
+        "answer": "Yes",
+        "explain": "Yes: package delivery records are part of your housing data.",
+        "needsReview": true
+      }
+    },
+    {
+      "id": "canvas",
+      "number": 3,
+      "type": "active",
+      "category": "Academic",
+      "place": "laptop",
+      "icon": "📚",
+      "title": "Canvas",
+      "collected": "Your profile, discussion posts, assignment submissions, chat messages, quiz answers and grades, plus when and for how long you open readings and videos. Also your logins and session length.",
+      "why": "Teaching and learning, and learning analytics: U-M analyzes this data (in systems called LARC and the Unified Data Platform) to personalize learning, improve advising, and enable \"earlier interventions.\"",
+      "shared": "Service providers that support teaching tools. Not sold or rented.",
+      "kept": "notDisclosed",
+      "notes": [],
+      "canDo": ["Update your Canvas profile.", "Download your submissions."],
+      "controlAction": { "id": "canvas-profile", "label": "⭐ Edit my Canvas profile", "done": "You can update your Canvas profile and download your submissions." },
+      "sources": ["https://safecomputing.umich.edu/viziblue/academic-data"],
+      "hint": "Your laptop's class website is paying close attention…",
+      "prediction": {
+        "question": "Does Canvas track how long you spend watching a lecture video?",
+        "options": ["Yes", "No"],
+        "answer": "Yes",
+        "explain": "Yes: it records when and for how long you open readings and videos."
+      }
+    },
+    {
+      "id": "wolverine-access",
+      "number": 4,
+      "type": "active",
+      "category": "Student Records",
+      "place": "laptop",
+      "icon": "🎓",
+      "title": "Wolverine Access",
+      "collected": "Your course registration, grades, majors, degrees, study-abroad travel details, and login activity.",
+      "why": null,
+      "shared": "Outside U-M: the State of Michigan (CEPI) receives demographic data, transcripts and degrees; the National Student Clearinghouse receives enrollment info; international student info goes to SEVIS; student-athlete data goes to the NCAA.",
+      "kept": "notDisclosed",
+      "notes": [],
+      "canDo": ["Update your personal info.", "View your grades and transcripts."],
+      "controlAction": { "id": "wolverine-info", "label": "⭐ Update my personal info", "done": "You can update your personal info and view your grades and transcripts." },
+      "sources": ["https://safecomputing.umich.edu/viziblue/student-record-data"],
+      "hint": "Your official student record lives somewhere on that laptop…",
+      "prediction": {
+        "question": "Does student record information from Wolverine Access get shared outside U-M?",
+        "options": ["Yes", "No"],
+        "answer": "Yes",
+        "explain": "Yes: for example with the State of Michigan (CEPI), the National Student Clearinghouse, SEVIS and the NCAA.",
+        "needsReview": true
+      }
+    },
+    {
+      "id": "um-gpt",
+      "number": 5,
+      "type": "active",
+      "category": "AI",
+      "place": "laptop",
+      "icon": "🤖",
+      "title": "UM-GPT / Gemini",
+      "collected": "Your name, uniqname and role, plus every question, prompt and document you upload, and session info like your IP address.",
+      "why": "Running and supporting the tools, usage limits, and usage reports.",
+      "shared": "The AI providers (Microsoft Azure, Google). By contract they can't use your personal information to train their commercial AI models.",
+      "kept": "notDisclosed",
+      "notes": [],
+      "canDo": [],
+      "sources": ["https://safecomputing.umich.edu/viziblue/ai-data"],
+      "hint": "Late-night homework help comes with a memory…",
+      "prediction": {
+        "question": "When you upload your essay to the university's AI tool, is the document collected?",
+        "options": ["Yes", "No"],
+        "answer": "Yes",
+        "explain": "Yes: every question, prompt and document you upload is collected."
+      }
+    },
+    {
+      "id": "wifi",
+      "number": 6,
+      "type": "passive",
+      "category": "Wi-Fi Location",
+      "place": "indoors",
+      "icon": "📶",
+      "title": "Wi-Fi Access Points",
+      "collected": "Your uniqname, your device's identifiers (MAC/IP address), the exact access point you connect to (building, floor and room), and timestamps for when you connect and disconnect. This happens automatically as you move around campus.",
+      "why": "Network support, campus planning (transportation, wayfinding, space use), public safety, and research.",
+      "shared": "Identifiable location data is not shared without consent, except for health and safety, legal requirements, and university investigation processes. Researchers get de-identified data only.",
+      "kept": "90 days.",
+      "notes": [],
+      "canDo": ["U-M lets you download your own Wi-Fi location report. (At the time of writing, ITS's instructions page said the report service was temporarily unavailable.)"],
+      "controlAction": { "id": "wifi-report", "onCard": true, "label": "⭐ Request my Wi-Fi location report", "done": "U-M lets you download your own Wi-Fi location report. (At the time of writing, ITS's instructions page said the report service was temporarily unavailable.)", "link": "https://documentation.its.umich.edu/node/329" },
+      "sources": ["https://safecomputing.umich.edu/viziblue/wifi-location-data"],
+      "hint": "Every building you walk into seems to say hello to your phone…",
+      "prediction": {
+        "question": "Does campus Wi-Fi know which floor of the library you're on?",
+        "options": ["Yes", "No"],
+        "answer": "Yes",
+        "explain": "Yes: it logs the building, floor and room of the access point you connect to."
+      }
+    },
+    {
+      "id": "security-camera",
+      "number": 7,
+      "type": "passive",
+      "category": "Security Camera",
+      "place": "outdoors",
+      "icon": "📹",
+      "title": "Security Camera",
+      "collected": "Video of you and identifying details (belongings, vehicles, license plates), your location and direction of movement, and timestamps. No audio.",
+      "why": "Detecting and investigating incidents, deterring crime, and safety planning.",
+      "shared": "Only for public safety and law enforcement, including outside police for active investigations or when required by law. Never for marketing.",
+      "kept": "30 days, then deleted, unless tied to an incident.",
+      "notes": [
+        "Cameras are never placed in bathrooms, locker rooms, lactation rooms or reflection rooms.",
+        "Camera positions in this game are made up. U-M does not publish camera locations."
+      ],
+      "canDo": [],
+      "sources": ["https://safecomputing.umich.edu/viziblue/security-camera-data"],
+      "hint": "Something on the light poles is watching…",
+      "prediction": {
+        "question": "This camera just recorded you. How long do you think the footage is kept?",
+        "options": ["7 days", "30 days", "1 year", "Forever"],
+        "answer": "30 days",
+        "explain": "30 days, then it's deleted, unless it's tied to an incident.",
+        "highlight": "kept"
+      }
+    },
+    {
+      "id": "license-plate-reader",
+      "number": 8,
+      "type": "passive",
+      "category": "Parking & Transportation",
+      "place": "outdoors",
+      "icon": "🚓",
+      "title": "License Plate Reader",
+      "collected": "Parking enforcement vehicles have cameras that read license plates. U-M also stores name, UMID, address, vehicle details, permit number, and entry/exit times at gated lots.",
+      "why": null,
+      "shared": "A weekly export of all permit numbers and the names attached to them goes to the City of Ann Arbor.",
+      "kept": "❓ Not disclosed (except paratransit trip info: one year).",
+      "notes": [],
+      "canDo": [],
+      "sources": ["https://safecomputing.umich.edu/viziblue/parking-transportation-data"],
+      "hint": "A car in the parking lot is reading more than the road…",
+      "prediction": {
+        "question": "Can a parking enforcement vehicle read license plates as it drives by?",
+        "options": ["Yes", "No"],
+        "answer": "Yes",
+        "explain": "Yes: parking enforcement vehicles have cameras that read license plates.",
+        "needsReview": true
+      }
+    },
+    {
+      "id": "bus-decoy",
+      "number": 9,
+      "type": "decoy",
+      "category": "Parking & Transportation",
+      "place": "outdoors",
+      "icon": "🚌",
+      "title": "U-M Bus (Decoy)",
+      "collected": "Nothing that identifies you. No ID or card swipe is required to ride U-M buses.",
+      "why": "Ridership numbers are used for planning, but you aren't identified when you board.",
+      "shared": null,
+      "kept": null,
+      "notes": ["Not everything on campus tracks you."],
+      "canDo": [],
+      "sources": ["https://safecomputing.umich.edu/viziblue/parking-transportation-data"],
+      "hint": "Does the bus know who's riding?",
+      "prediction": {
+        "question": "Will boarding this bus record who you are?",
+        "options": ["Yes", "No"],
+        "answer": "No",
+        "explain": "No: no ID or card swipe is required on U-M buses."
+      }
+    },
+    {
+      "id": "lecture-video-survey",
+      "number": 10,
+      "type": "active",
+      "category": "Academic",
+      "place": "classroom",
+      "icon": "🎬",
+      "title": "Lecture Video & Class Survey",
+      "collected": "How you interact with lecture recordings (MiVideo) and class surveys (Qualtrics): when you watched, how long, and your responses.",
+      "why": "It feeds into the same learning analytics as Canvas.",
+      "shared": null,
+      "kept": null,
+      "notes": ["Ties into the same learning analytics as Canvas (card 3)."],
+      "canDo": [],
+      "sources": ["https://safecomputing.umich.edu/viziblue/academic-data"],
+      "hint": "Rewatching the lecture leaves a trace…",
+      "prediction": {
+        "question": "When you fill out a class survey in Qualtrics, are your responses collected?",
+        "options": ["Yes", "No"],
+        "answer": "Yes",
+        "explain": "Yes: your survey responses, plus when and how long you watched lecture recordings.",
+        "needsReview": true
+      }
+    },
+    {
+      "id": "mcard-dining",
+      "number": 11,
+      "type": "active",
+      "category": "Dining",
+      "place": "dining",
+      "icon": "💳",
+      "title": "MCard Swipe at Dining",
+      "collected": "Your UMID, name, date of birth, uniqname, enrollment status and financial hold status, plus meal plan and Blue Bucks charges.",
+      "why": "Meal plan administration, service support, planning, and promotional and targeted messages to meal plan holders.",
+      "shared": "Dining system providers. Not sold or rented.",
+      "kept": "notDisclosed",
+      "notes": ["ViziBLUE has no separate page for the MCard itself and does not describe swipe logs at the door. This is a transparency gap."],
+      "canDo": [],
+      "sources": ["https://safecomputing.umich.edu/viziblue/dining-data"],
+      "hint": "Lunch isn't the only thing being served at the entrance…",
+      "prediction": {
+        "question": "Besides running your meal plan, what else can Dining use your information for?",
+        "options": ["Promotional and targeted messages", "Selling it to advertisers", "Nothing else"],
+        "answer": "Promotional and targeted messages",
+        "explain": "Promotional and targeted messages to meal plan holders. It's not sold or rented.",
+        "needsReview": true
+      }
+    },
+    {
+      "id": "library-checkout",
+      "number": 12,
+      "type": "active",
+      "category": "Library",
+      "place": "library",
+      "icon": "📖",
+      "title": "Book Checkout",
+      "collected": "Your library account and checkout activity.",
+      "why": null,
+      "shared": null,
+      "kept": "You choose whether your checkout history is saved. Some records, such as Interlibrary Loan transactions, are kept indefinitely.",
+      "notes": ["Fun fact: Michigan law gives library records special protection from public records (FOIA) requests."],
+      "canDo": ["Choose whether your checkout history is saved, in your library Account settings. This is one of the few real on/off choices students have."],
+      "controlAction": { "id": "library-history", "label": "⭐ Save my checkout history? Yes / No", "done": "You can choose whether your checkout history is saved, in your library Account settings." },
+      "sources": [
+        "https://safecomputing.umich.edu/viziblue/library-data",
+        "https://www.lib.umich.edu/library-administration/library-privacy-statement"
+      ],
+      "hint": "Something in the library is keeping a record…",
+      "prediction": {
+        "question": "Can you turn off saving your library checkout history?",
+        "options": ["Yes", "No"],
+        "answer": "Yes",
+        "explain": "Yes: it's a setting in your library Account. One of the few real on/off choices.",
+        "needsReview": true
+      }
+    },
+    {
+      "id": "mprint",
+      "number": 13,
+      "type": "active",
+      "category": "MPrint",
+      "place": "library",
+      "icon": "🖨️",
+      "title": "MPrint Printer",
+      "collected": "Your uniqname and MCard number, the document name, number of copies and settings, and a copy of your file.",
+      "why": null,
+      "shared": null,
+      "kept": "Your file is held in the print queue for up to 24 hours.",
+      "notes": [],
+      "canDo": [],
+      "sources": ["https://teamdynamix.umich.edu/TDClient/30/Portal/KB/Article/7783/MPrint-Data-Collection"],
+      "hint": "Printing your essay leaves more than ink behind…",
+      "prediction": {
+        "question": "Does the printer system keep a copy of your document?",
+        "options": ["Yes", "No"],
+        "answer": "Yes",
+        "explain": "Yes: a copy is held in the print queue for up to 24 hours."
+      }
+    },
+    {
+      "id": "rec-signup",
+      "number": 14,
+      "type": "active",
+      "category": "Rec Sports",
+      "place": "rec",
+      "icon": "🏋️",
+      "title": "Rec Center Sign-up & Waiver",
+      "collected": "UMID, name, birthday, emergency contact, personal training plans and progress, and attendance at club sports and programs.",
+      "why": "Running programs, promotional messages, and trend reports.",
+      "shared": null,
+      "kept": "notDisclosed",
+      "notes": ["ViziBLUE does not mention entry swipes at rec buildings."],
+      "canDo": [],
+      "sources": ["https://safecomputing.umich.edu/viziblue/rec-sports-data"],
+      "hint": "Signing up for a workout means signing more than a waiver…",
+      "prediction": {
+        "question": "When you sign up at the rec center, is your emergency contact collected?",
+        "options": ["Yes", "No"],
+        "answer": "Yes",
+        "explain": "Yes, along with your UMID, name, birthday, training plans and attendance.",
+        "needsReview": true
+      }
+    },
+    {
+      "id": "privacy-office",
+      "number": 15,
+      "type": "control",
+      "category": "Privacy Office",
+      "place": "outdoors",
+      "icon": "⭐",
+      "title": "U-M Privacy Office",
+      "collected": "Nothing. This is where you can go with questions.",
+      "why": "Nearly every ViziBLUE page points students to the U-M Privacy Office for questions or concerns about how their personal information is collected or used.",
+      "shared": null,
+      "kept": null,
+      "notes": [],
+      "canDo": ["Contact the U-M Privacy Office with questions or concerns about how your personal information is collected or used."],
+      "controlAction": { "id": "privacy-office-contact", "onCard": true, "label": "⭐ Note the Privacy Office contact", "done": "Contact the U-M Privacy Office with questions or concerns. Start from ViziBLUE.", "link": "https://safecomputing.umich.edu/viziblue" },
+      "sources": ["https://safecomputing.umich.edu/viziblue"],
+      "hint": "Somewhere on the Diag, someone can answer your questions…"
+    }
+  ],
+
+  "title": {
+    "_note": "The title screen. The nickname and outfit are only used inside the game and are never saved or sent anywhere.",
+    "subtitle": "One ordinary school day at U-M. How much data does it leave behind?",
+    "start": "▶ Start Your Day",
+    "preQuiz": "📝 Take the pre-quiz (optional)",
+    "preQuizDone": "✓ Pre-quiz done: {correct} / {total}",
+    "howTo": "❓ How to play",
+    "nicknameLabel": "Nickname",
+    "nicknamePlaceholder": "Student",
+    "nicknameHint": "Make one up. Please don't use your real name.",
+    "outfitLabel": "Outfit",
+    "soundOn": "🔊 Sound on",
+    "soundOff": "🔇 Sound off"
+  },
+
+  "howToPlay": {
+    "title": "How to play",
+    "lines": [
+      "Walk a student through one school day, from 8:00 AM to 9:00 PM. The clock box in the corner shows what to do next.",
+      "Find the 15 ways U-M collects data about you. Yellow ! markers show where to look.",
+      "ACTIVE: you do something (swipe a card, log in). PASSIVE: it happens just by being there (Wi-Fi, cameras). DECOY: looks like tracking, but nothing is collected. CONTROL ⭐: something you can actually do.",
+      "Before most cards you get a quick guess. Right guesses earn bonus points.",
+      "Points: +100 per data point, +50 per right guess, +75 per decoy spotted, +150 per ⭐ action, +50 per right quiz answer.",
+      "Facts come from U-M's ViziBLUE site. Camera positions in this game are made up. U-M does not publish camera locations."
+    ],
+    "controls": "Arrow keys / WASD: walk · E or Space: interact · 1–4: pick an answer · Enter: continue · Esc: back · L: Data Log",
+    "back": "◀ Back"
+  },
+
+  "quizText": {
+    "preTitle": "📝 Pre-quiz",
+    "preIntro": "Six quick questions before you play. Just guess! You'll take the same quiz at the end and see how much you learned.",
+    "finalTitle": "📝 Final quiz",
+    "finalIntro": "Six questions about what you saw today. +50 for each right answer.",
+    "startButton": "Start ▶",
+    "progress": "Question {n} / {total}",
+    "next": "Next ▶",
+    "finish": "Done ▶",
+    "correct": "Correct! +50",
+    "wrong": "Not quite. The answer is: {answer}",
+    "preDone": "Thanks! You got {correct} / {total}. Now go find out the answers."
+  },
+
+  "ending": {
+    "_note": "The end of the day: replay, profile, quiz, results. In \"profile\", each line only appears if the player actually did that thing. Words in {curly braces} are filled in by the game.",
+    "kicker": "🌙 YOUR DAY, AS THE DATA SEES IT",
+    "replayIntro": "Every dot is a moment that was logged about you today.",
+    "replayDone": "That's {count} data events in one day.",
+    "profileTitle": "What it adds up to",
+    "profileIntro": "Put these separate systems together, and someone could write this about {name}:",
+    "profile": {
+      "home": "Wakes up around {time}. Lives in the {dorm}, room assigned.",
+      "laptopHome": "Checked {apps} at {time}.",
+      "keycard": "Used the dorm key card at {times}.",
+      "package": "Picked up a package at the front desk at {time}.",
+      "classroom": "In the {building} at {time}; opened {apps}.",
+      "lunch": "Lunch at the {building} at {time} (MCard swiped).",
+      "library": "In the library from {time} (Wi-Fi access point: {ap}).",
+      "checkout": "Checked out a book at {time}.",
+      "checkoutNoHistory": "Checked out a book at {time} (and turned off saving the checkout history).",
+      "print": "Printed \"{doc}\" at {time}.",
+      "workout": "Signed up at the {building} at {time}, with a waiver and an emergency contact.",
+      "ai": "Asked an AI assistant to help outline an essay at {time}, and uploaded \"{doc}\".",
+      "cameras": "Walked past security cameras {times}.",
+      "wifi": "Phone connected to campus Wi-Fi in: {list}.",
+      "bus": "Waited for the bus: nothing records who you are (no ID needed)."
+    },
+    "profileEmpty": "Not much today. But every step on campus can leave a trace.",
+    "reflection": "No single system knows all of this. But together, they could.",
+    "toQuiz": "Take the final quiz ▶",
+    "resultsTitle": "🏆 Your results",
+    "stats": {
+      "score": "Score",
+      "found": "Data points found",
+      "decoys": "Decoys spotted",
+      "controls": "⭐ Control points found",
+      "quiz": "Final quiz",
+      "prePost": "Pre-quiz → final quiz"
+    },
+    "canDoTitle": "⭐ What you can do",
+    "canDo": [
+      { "text": "Choose whether your library checkout history is saved, in your library Account settings.", "link": "https://www.lib.umich.edu/library-administration/library-privacy-statement" },
+      { "text": "Download your own Wi-Fi location report. (At the time of writing, ITS's page said the report service was temporarily unavailable.)", "link": "https://documentation.its.umich.edu/node/329" },
+      { "text": "Update your Canvas profile and download your submissions.", "link": "https://safecomputing.umich.edu/viziblue/academic-data" },
+      { "text": "Update your personal info in Wolverine Access and view your grades and transcripts.", "link": "https://safecomputing.umich.edu/viziblue/student-record-data" },
+      { "text": "Contact the U-M Privacy Office with questions or concerns about how your personal information is collected or used.", "link": "https://safecomputing.umich.edu/viziblue" },
+      { "text": "Read more about every kind of campus data on ViziBLUE.", "link": "https://safecomputing.umich.edu/viziblue" }
+    ],
+    "playAgain": "↻ Play again"
+  },
+
+  "quiz": [
+    {
+      "question": "How long is campus Wi-Fi location data kept?",
+      "options": ["7 days", "30 days", "90 days", "Forever"],
+      "answer": "90 days",
+      "needsReview": true
+    },
+    {
+      "question": "Do U-M security cameras record audio?",
+      "options": ["Yes", "No"],
+      "answer": "No",
+      "needsReview": true
+    },
+    {
+      "question": "Which of these do you have an on/off choice for?",
+      "options": ["Library checkout history", "Security camera footage", "Dining hall MCard swipe"],
+      "answer": "Library checkout history",
+      "needsReview": true
+    },
+    {
+      "question": "Do you need to swipe your MCard to ride a U-M bus?",
+      "options": ["Yes", "No"],
+      "answer": "No",
+      "needsReview": true
+    },
+    {
+      "question": "What does Canvas record when you watch a lecture video?",
+      "options": ["Nothing", "Only that you clicked it", "When and for how long you watched"],
+      "answer": "When and for how long you watched",
+      "needsReview": true
+    },
+    {
+      "question": "Who should you contact with questions about how U-M uses your data?",
+      "options": ["Your professor", "The City of Ann Arbor", "The U-M Privacy Office"],
+      "answer": "The U-M Privacy Office",
+      "needsReview": true
+    }
+  ]
+}
