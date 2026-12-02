@@ -2,6 +2,8 @@
 
 A short browser game for U-M students (SI 332, Privacy and Surveillance). You walk a student through one school day on a simplified U-M campus and discover where the university collects data about you. All facts come from U-M's [ViziBLUE](https://safecomputing.umich.edu/viziblue) site.
 
+**Play it:** https://anzezg.github.io/umich-surveillance-game/ (presenter mode: add `?demo` to the address)
+
 The full game design is in [data-trail-game-description.md](data-trail-game-description.md).
 
 ## Status: all 4 milestones done
