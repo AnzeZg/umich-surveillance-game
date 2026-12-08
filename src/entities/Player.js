@@ -7,6 +7,7 @@
 
 import { state } from '../state.js';
 import { sfx } from '../systems/sound.js';
+import { touch } from '../ui/touchControls.js';
 
 const SPEED = 90;
 
@@ -39,6 +40,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
       if (k.right.isDown || k.d.isDown) dx += 1;
       if (k.up.isDown || k.w.isDown) dy -= 1;
       if (k.down.isDown || k.s.isDown) dy += 1;
+      if (touch.dx || touch.dy) { dx = touch.dx; dy = touch.dy; }
     }
 
     const len = Math.hypot(dx, dy) || 1;

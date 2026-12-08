@@ -14,6 +14,7 @@ import { announceBlock } from '../systems/schedule.js';
 import { initDemo } from '../systems/demo.js';
 import { music, sfx } from '../systems/sound.js';
 import { toast } from '../ui/toast.js';
+import { TOUCH, initTouchControls, enterFullscreenLandscape } from '../ui/touchControls.js';
 
 export class BootScene extends Phaser.Scene {
   constructor() { super('Boot'); }
@@ -25,6 +26,7 @@ export class BootScene extends Phaser.Scene {
 
     setScheduleIndex(0);
     initHud();
+    initTouchControls();
     initDemo(this.game);
 
     this.scene.launch('World', { mapId: 'diag', spawn: 'start', mode: 'title' });
@@ -32,6 +34,7 @@ export class BootScene extends Phaser.Scene {
   }
 
   startDay() {
+    enterFullscreenLandscape();
     sfx.door();
     closeModal();
     music.start();
@@ -40,7 +43,7 @@ export class BootScene extends Phaser.Scene {
     world.cameras.main.once('camerafadeoutcomplete', () => {
       world.scene.restart({ mapId: 'dorm', spawn: 'room', mode: 'play' });
       showHud(true);
-      setTimeout(() => toast(content.ui.startToast, 5000), 500);
+      setTimeout(() => toast(TOUCH ? content.ui.touch.startToast : content.ui.startToast, 5000), 500);
       setTimeout(() => announceBlock(), 1400);
     });
   }

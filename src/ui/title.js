@@ -13,6 +13,7 @@ import { state, setSound } from '../state.js';
 import { OUTFITS } from '../art/palette.js';
 import { remakePlayer } from '../art/sprites.js';
 import { sfx } from '../systems/sound.js';
+import { TOUCH } from './touchControls.js';
 
 /**
  * Show the title screen. `game` is the Phaser game (for the outfit preview).
@@ -81,6 +82,8 @@ export function showTitle(game, onStart) {
         el('div', { class: 'title-row' },
           el('button', { class: 'btn small secondary', onclick: howToPlay }, T.howTo),
           soundBtn)),
+      el('p', { class: 'title-credit' }, content.ui.footer, ' ',
+        el('a', { href: content.ui.footerLink, target: '_blank', rel: 'noopener' }, content.ui.footerLinkLabel)),
     );
     showModal(panel);
     drawPreview();
@@ -98,7 +101,7 @@ export function showTitle(game, onStart) {
     showModal(el('section', { class: 'modal pixel-panel how-to', role: 'dialog', 'aria-label': H.title },
       el('h2', {}, H.title),
       el('ul', {}, H.lines.map(line => el('li', {}, line))),
-      el('p', { class: 'controls' }, H.controls),
+      el('p', { class: 'controls' }, TOUCH ? content.ui.touch.controls : H.controls),
       el('div', { class: 'actions' },
         el('button', { class: 'btn', 'data-default': true, 'data-cancel': true, onclick: () => { sfx.blip(); showMain(); } }, H.back))));
   }

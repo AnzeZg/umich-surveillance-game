@@ -17,6 +17,7 @@ import { state, isDiscovered, logTrail } from '../state.js';
 import { discover, claimControl } from '../systems/discovery.js';
 import { sfx } from '../systems/sound.js';
 import { reachGoal } from '../systems/schedule.js';
+import { TOUCH } from './touchControls.js';
 
 /**
  * Open the laptop with the given apps (ids from content.json "laptop.apps").
@@ -57,7 +58,7 @@ export function openLaptop(appIds, where) {
       showModal(frame(
         el('div', { class: 'wallpaper' },
           el('div', { class: 'desktop-icons' }, icons),
-          el('p', { class: 'desk-hint' }, lap.hint)),
+          el('p', { class: 'desk-hint' }, TOUCH ? content.ui.touch.laptopHint : lap.hint)),
         el('button', { class: 'btn secondary', 'data-cancel': true, onclick: close }, lap.closeLabel)));
     }
 

@@ -1,5 +1,5 @@
 {
-  "_readme": "ALL game text lives here. See CONTENT_GUIDE.md before editing. Facts come only from GAME_DESIGN / ViziBLUE. Items marked needsReview were drafted by the developer and must be checked by the team (see REVIEW_CHECKLIST.md).",
+  "_readme": "ALL game text lives here. Facts come only from the game design doc and ViziBLUE. Items marked needsReview were drafted for the game and must be checked against their source page.",
 
   "ui": {
     "gameTitle": "A Day in Your Data Trail",
@@ -42,6 +42,13 @@
       "text": "You found {found} of {total} data points and {stars} of {starsTotal} ⭐ things you can do.",
       "endButton": "End the day ▶",
       "keepButton": "Keep exploring"
+    },
+    "touch": {
+      "_note": "Shown on phones and tablets in place of the keyboard wording.",
+      "startToast": "🕹️ Drag on the left to walk · tap A to interact · 📒 for the Data Log",
+      "rotate": "📱 Turn your phone sideways to play",
+      "laptopHint": "Tap an app to open it.",
+      "controls": "Drag on the left side of the screen: walk · A button: interact · tap the buttons in popups · 📒 LOG: Data Log"
     },
     "demo": {
       "badge": "DEMO · 1–9 jump to a time · 0 end of day",

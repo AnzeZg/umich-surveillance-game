@@ -37,6 +37,7 @@ import { closeModal } from '../ui/overlay.js';
 import { askEndDay } from '../ui/endOfDay.js';
 import { playEnding } from '../systems/ending.js';
 import { showHud } from '../ui/hud.js';
+import { touch, ACTION_KEY } from '../ui/touchControls.js';
 
 const TOP = 100000;
 const WALL_DECOR = -4000;
@@ -44,6 +45,9 @@ const FLOOR_DECOR = -6000;
 
 /** Where the camera rests on the title screen (world pixels, top-left corner). */
 const TITLE_VIEW = { x: 64, y: 144 };
+
+/** Indoors the camera may scroll this far above the map, so the HUD never hides the back wall. */
+const INDOOR_TOP_MARGIN = 44;
 
 export class WorldScene extends Phaser.Scene {
   constructor() { super('World'); }
@@ -98,7 +102,8 @@ export class WorldScene extends Phaser.Scene {
     this.physics.add.collider(this.player, this.gateSolids, (p, zone) => this.onGateBump(zone.gateId));
 
     const cam = this.cameras.main;
-    cam.setBounds(0, 0, W, H);
+    const top = map.outdoor ? 0 : INDOOR_TOP_MARGIN;
+    cam.setBounds(0, -top, W, H + top);
     cam.setRoundPixels(true);
     cam.fadeIn(300, 23, 18, 28);
     if (this.mode === 'play') {
@@ -476,6 +481,7 @@ export class WorldScene extends Phaser.Scene {
     const k = this.interactKeys;
     const pressedE = Phaser.Input.Keyboard.JustDown(k.e);
     const pressedSpace = Phaser.Input.Keyboard.JustDown(k.space);
+    const pressedTouch = touch.consumeAction();
     if (this.leaving) { this.prompt.setVisible(false); return; }
 
     const fx = this.player.x, fy = this.player.y - 2;
@@ -503,9 +509,10 @@ export class WorldScene extends Phaser.Scene {
       const d = Phaser.Math.Distance.Between(fx, fy, it.x, it.y);
       if (d < it.radius && d < bestDist) { best = it; bestDist = d; }
     }
+    touch.setReady(!!best && !state.uiOpen);
     if (best && !state.uiOpen) {
-      this.prompt.setText(`E  ${best.label()}`).setPosition(this.player.x, this.player.y - 20).setVisible(true);
-      if (pressedE || pressedSpace) {
+      this.prompt.setText(`${ACTION_KEY}  ${best.label()}`).setPosition(this.player.x, this.player.y - 20).setVisible(true);
+      if (pressedE || pressedSpace || pressedTouch) {
         this.prompt.setVisible(false);
         best.action();
       }

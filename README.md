@@ -4,8 +4,6 @@ A short browser game for U-M students (SI 332, Privacy and Surveillance). You wa
 
 **Play it:** https://anzezg.github.io/umich-surveillance-game/ (presenter mode: add `?demo` to the address)
 
-The full game design is in [data-trail-game-description.md](data-trail-game-description.md).
-
 ## Status: all 4 milestones done
 
 - [x] **M1:** outdoor Diag map, walkable character, collisions, one working data point (security camera) with prediction question and info card
@@ -39,6 +37,21 @@ Then open http://localhost:8000 in Chrome, Firefox, Safari or Edge.
 | Enter | Continue / Save to Data Log / ⭐ button |
 | Esc | Back / close the laptop or Data Log |
 | L | Open / close the Data Log |
+
+### Phones and tablets
+
+The game also works in a phone or tablet browser, held sideways (landscape). In portrait it shows "Turn your phone sideways to play".
+
+| Touch | Action |
+|---|---|
+| Drag anywhere in the lower-left area | Walk (a joystick appears under your thumb) |
+| **A** button, bottom right | Interact. It lights up when there is something to use |
+| Tap buttons in popups | Answer, continue, save, open laptop apps |
+| 📒 LOG | Open the Data Log |
+
+On phones the popups use larger text and buttons, and the credit line moves from the page footer to the title screen. To try the touch controls on a computer, add `?touch` to the address (the mouse works as a finger).
+
+Needs a fairly recent browser: iOS 16 or newer, or a current Chrome/Firefox on Android.
 
 ### Presenter mode (for the live demo)
 
@@ -84,7 +97,7 @@ src/entities/         Player, NPC students, SecurityCamera, EnforcementCar (plat
 src/systems/          discovery flow (guess → card → +points), interactions (what E does),
                       schedule (the clock), demo (presenter mode), profile + ending (the replay),
                       sound effects and music
-src/ui/               HUD, popups, toasts, laptop screen, ⭐ control popup, Data Log, end of day,
+src/ui/               HUD, touch controls, popups, toasts, laptop screen, ⭐ control popup, Data Log, end of day,
                       title screen, quiz, profile and results panels
 lib/phaser.min.js     Phaser 3.90.0 game framework (MIT)
 fonts/                Press Start 2P + VT323 pixel fonts (SIL OFL)
@@ -107,7 +120,9 @@ fonts/                Press Start 2P + VT323 pixel fonts (SIL OFL)
 
 ## Editing text
 
-See [CONTENT_GUIDE.md](CONTENT_GUIDE.md). Items drafted by the developer that need a fact-check are listed in [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md).
+All game text is in `content/content.json`: the data point cards, questions, quiz, schedule and UI messages. To change wording, edit the text between the quotes on the right side of a `:`, keep the commas, then hard-refresh the game. If the file has a mistake, the game shows an error that says what is wrong and roughly which line.
+
+Keys named `id`, `goal` or `cardId` are used by the game code, so leave those as they are. Items marked `"needsReview": true` were drafted for the game and should be checked against their source page.
 
 ## Credits
 
