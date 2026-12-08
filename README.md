@@ -4,13 +4,6 @@ A short browser game for U-M students (SI 332, Privacy and Surveillance). You wa
 
 **Play it:** https://anzezg.github.io/umich-surveillance-game/ (presenter mode: add `?demo` to the address)
 
-## Status: all 4 milestones done
-
-- [x] **M1:** outdoor Diag map, walkable character, collisions, one working data point (security camera) with prediction question and info card
-- [x] **M2:** building interiors (dorm, dining hall), laptop screen, all four data point types
-- [x] **M3:** all 15 data points and 5 ⭐ actions, classroom/library/rec interiors, Data Log, scoring, schedule/clock, presenter mode
-- [x] **M4:** title screen (nickname, outfit, how to play), optional pre-quiz, ending replay "Your Day, As the Data Sees It", profile, final quiz, results with stars and "What you can do", background music
-
 ## Run it locally
 
 The game is a plain static website with no install and no build step. It needs a tiny local web server, because browsers block loading `content.json` from a `file://` page.
@@ -49,7 +42,7 @@ The game also works in a phone or tablet browser, held sideways (landscape). If 
 | Tap buttons in popups | Answer, continue, save, open laptop apps |
 | 📒 LOG | Open the Data Log |
 
-On phones the popups use larger text and buttons, and the credit line moves from the page footer to the title screen. To try the touch controls on a computer, add `?touch` to the address (the mouse works as a finger).
+On phones the game view is wider than on a computer (up to 672 game pixels instead of 480), so it fills the screen and shows more of the campus; rooms are centered in it. The popups use larger text and buttons, and the credit line moves from the page footer to the title screen. To try the touch controls on a computer, add `?touch` to the address (the mouse works as a finger).
 
 Needs a fairly recent browser: iOS 16 or newer, or a current Chrome/Firefox on Android.
 

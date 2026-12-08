@@ -15,6 +15,7 @@ import { initDemo } from '../systems/demo.js';
 import { music, sfx } from '../systems/sound.js';
 import { toast } from '../ui/toast.js';
 import { TOUCH, initTouchControls, enterFullscreenLandscape } from '../ui/touchControls.js';
+import { initViewport } from '../ui/viewport.js';
 
 export class BootScene extends Phaser.Scene {
   constructor() { super('Boot'); }
@@ -27,6 +28,7 @@ export class BootScene extends Phaser.Scene {
     setScheduleIndex(0);
     initHud();
     initTouchControls();
+    initViewport(this.game);
     initDemo(this.game);
 
     this.scene.launch('World', { mapId: 'diag', spawn: 'start', mode: 'title' });

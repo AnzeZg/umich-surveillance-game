@@ -6,9 +6,10 @@
 
 import { TILE } from '../art/ground.js';
 
-const HOP_SPEED = 46;     // pixels per second
-const HOP_HEIGHT = 2;     // pixels
-const ROAM = 3;           // tiles from home it may wander
+/** Hop speed (pixels per second), hop height (pixels) and how far from home it wanders (tiles). */
+const HOP_SPEED = 46;
+const HOP_HEIGHT = 2;
+const ROAM = 3;
 
 export class Squirrel extends Phaser.GameObjects.Image {
   /** (tx, ty) = home tile; `n` picks the look and staggers the timing. */

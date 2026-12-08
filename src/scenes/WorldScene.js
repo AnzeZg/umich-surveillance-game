@@ -19,6 +19,7 @@
 
 import { MAPS } from '../maps/index.js';
 import { TILE, renderGround } from '../art/ground.js';
+import { PAL } from '../art/palette.js';
 import { makeBuildingTexture, WALL_H } from '../art/buildings.js';
 import { Player } from '../entities/Player.js';
 import { Npc } from '../entities/Npc.js';
@@ -38,6 +39,7 @@ import { askEndDay } from '../ui/endOfDay.js';
 import { playEnding } from '../systems/ending.js';
 import { showHud } from '../ui/hud.js';
 import { touch, ACTION_KEY } from '../ui/touchControls.js';
+import { BASE_WIDTH } from '../ui/viewport.js';
 
 const TOP = 100000;
 const WALL_DECOR = -4000;
@@ -58,6 +60,7 @@ export class WorldScene extends Phaser.Scene {
     this.spawnKey = data.spawn ?? 'start';
     this.fromMap = data.from ?? null;
     this.mode = data.mode ?? 'play';
+    this.replayStarted = false;
   }
 
   create() {
@@ -102,8 +105,11 @@ export class WorldScene extends Phaser.Scene {
     this.physics.add.collider(this.player, this.gateSolids, (p, zone) => this.onGateBump(zone.gateId));
 
     const cam = this.cameras.main;
-    const top = map.outdoor ? 0 : INDOOR_TOP_MARGIN;
-    cam.setBounds(0, -top, W, H + top);
+    cam.setBackgroundColor(map.theme?.top ?? PAL.grass);
+    this.applyCameraBounds();
+    const onResize = () => this.applyCameraBounds();
+    this.scale.on('resize', onResize);
+    this.events.once('shutdown', () => this.scale.off('resize', onResize));
     cam.setRoundPixels(true);
     cam.fadeIn(300, 23, 18, 28);
     if (this.mode === 'play') {
@@ -111,10 +117,9 @@ export class WorldScene extends Phaser.Scene {
     } else {
       this.player.setVisible(false);
       this.player.locked = true;
-      if (this.mode === 'title') {
-        cam.setScroll(TITLE_VIEW.x, TITLE_VIEW.y);
-      } else {
+      if (this.mode !== 'title') {
         cam.centerOn(this.player.x, this.player.y);
+        this.replayStarted = true;
         playEnding(this);
       }
       return;
@@ -138,6 +143,20 @@ export class WorldScene extends Phaser.Scene {
       this.time.delayedCall(state.scheduleIndex === 7 ? 1500 : 7000, () => this.startEnforcementPass());
       this.time.addEvent({ delay: 30000, loop: true, callback: () => this.startEnforcementPass() });
     }
+  }
+
+  /**
+   * Keep the camera on the map. A view wider than the map (rooms, on phones)
+   * is centered on it. On the title screen the camera rests on TITLE_VIEW.
+   */
+  applyCameraBounds() {
+    const cam = this.cameras.main;
+    if (this.mode === 'replay' && this.replayStarted) return;
+    const W = this.map.ground[0].length * TILE, H = this.map.ground.length * TILE;
+    const top = this.map.outdoor ? 0 : INDOOR_TOP_MARGIN;
+    const extra = Math.max(0, cam.width - W);
+    cam.setBounds(-extra / 2, -top, W + extra, H + top);
+    if (this.mode === 'title') cam.setScroll(TITLE_VIEW.x - (cam.width - BASE_WIDTH) / 2, TITLE_VIEW.y);
   }
 
   /** Add an invisible solid rectangle (pixels, top-left corner) the player can't walk through. */

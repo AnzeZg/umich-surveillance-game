@@ -21,8 +21,9 @@ export const TOUCH = new URLSearchParams(location.search).has('touch')
 /** The key name shown in prompts: "A  Enter Library" on touch, "E  ..." otherwise. */
 export const ACTION_KEY = TOUCH ? 'A' : 'E';
 
-const STICK_RADIUS = 0.11;   // joystick travel, as a share of the game box height
-const DEAD_ZONE = 0.25;      // ignore tiny movements near the center
+/** Joystick travel as a share of the game box height, and the center area that counts as "not moving". */
+const STICK_RADIUS = 0.11;
+const DEAD_ZONE = 0.25;
 
 /** What the player is doing with the touch controls right now. */
 export const touch = {
@@ -112,7 +113,6 @@ export function initTouchControls() {
     touch.actionPressed = true;
   });
 
-  // No long-press menus or text selection while playing.
   $('#game-root').addEventListener('contextmenu', e => e.preventDefault());
 }
 

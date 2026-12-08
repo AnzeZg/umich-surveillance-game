@@ -54,7 +54,7 @@ async function replay(scene, events) {
 
   const cam = scene.cameras.main;
   const W = scene.map.ground[0].length * TILE, H = scene.map.ground.length * TILE;
-  const zoom = Math.min(480 / W, 270 / H);
+  const zoom = Math.min(cam.width / W, cam.height / H);
   cam.removeBounds();
   cam.pan(W / 2, H / 2, 1800, 'Sine.easeInOut');
   cam.zoomTo(zoom, 1800, 'Sine.easeInOut');

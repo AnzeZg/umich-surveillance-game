@@ -8,6 +8,7 @@
 import { loadContent } from './content.js';
 import { BootScene } from './scenes/BootScene.js';
 import { WorldScene } from './scenes/WorldScene.js';
+import { BASE_WIDTH, GAME_HEIGHT } from './ui/viewport.js';
 
 async function start() {
   let content;
@@ -31,8 +32,8 @@ async function start() {
   window.game = new Phaser.Game({
     type: Phaser.AUTO,
     parent: 'game',
-    width: 480,
-    height: 270,
+    width: BASE_WIDTH,
+    height: GAME_HEIGHT,
     pixelArt: true,
     backgroundColor: '#2b2233',
     physics: { default: 'arcade', arcade: { debug: false } },
