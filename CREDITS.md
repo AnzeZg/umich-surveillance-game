@@ -17,7 +17,7 @@ Every asset used in the game, where it came from, and its license.
 
 ## Art
 
-All pixel art (characters, staff, trees, buildings, ground and floor tiles, walls, furniture, food stations, doors, card readers, benches, lamps, cameras, cars, squirrels, the parking enforcement car, the bus, bus stop, the info kiosk, block M, classroom desks and projector screen, bookshelves, the printer, gym equipment, UI marker and icons) is **original and made by our team in code**, in `src/art/`. It is not copied or traced from any game. The look is loosely inspired by top-down 3/4-view pixel games in general.
+All pixel art (characters, staff, trees, buildings, ground and floor tiles, walls, furniture, food stations, doors, card readers, benches, lamps, cameras, cars, squirrels, the parking enforcement car, the bus, bus stop, the info kiosk, block M, classroom desks and projector screen, bookshelves, the printer, gym equipment, UI marker and icons) is **original and made by our team in code (with the help of artificial intelligence)**, in `src/art/`. It is not copied or traced from any game. The look is loosely inspired by top-down 3/4-view pixel games in general.
 
 ## Sound
 
