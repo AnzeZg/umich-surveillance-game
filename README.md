@@ -40,7 +40,7 @@ Then open http://localhost:8000 in Chrome, Firefox, Safari or Edge.
 
 ### Phones and tablets
 
-The game also works in a phone or tablet browser, held sideways (landscape). In portrait it shows "Turn your phone sideways to play".
+The game also works in a phone or tablet browser, held sideways (landscape). If the phone is upright, or its rotation lock is on, the game draws itself turned a quarter turn, so it is the right way up once you hold the phone sideways (top of the phone to the left).
 
 | Touch | Action |
 |---|---|

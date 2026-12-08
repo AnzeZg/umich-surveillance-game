@@ -46,7 +46,6 @@
     "touch": {
       "_note": "Shown on phones and tablets in place of the keyboard wording.",
       "startToast": "🕹️ Drag on the left to walk · tap A to interact · 📒 for the Data Log",
-      "rotate": "📱 Turn your phone sideways to play",
       "laptopHint": "Tap an app to open it.",
       "controls": "Drag on the left side of the screen: walk · A button: interact · tap the buttons in popups · 📒 LOG: Data Log"
     },

@@ -7,7 +7,8 @@
  *                 lights up when there is something to interact with.
  *
  * They only exist on touch devices (or with ?touch in the address, to try
- * them on a computer). The controls live inside the HUD, so they hide with it
+ * them on a computer). The game is played with the phone held sideways; it
+ * works whether or not the phone's rotation lock is on. The controls live inside the HUD, so they hide with it
  * on the title screen and during the ending.
  */
 
@@ -45,6 +46,22 @@ export const touch = {
   },
 };
 
+/**
+ * A touch position in the game box's own coordinates (pixels from its top-left
+ * corner). In portrait the box is drawn turned 90 degrees clockwise (see
+ * style.css), so screen-down is game-right and screen-left is game-down.
+ */
+function toGame(e) {
+  const root = $('#game-root');
+  const r = root.getBoundingClientRect();
+  const vx = e.clientX - (r.left + r.width / 2), vy = e.clientY - (r.top + r.height / 2);
+  const turned = window.matchMedia('(orientation: portrait)').matches;
+  return {
+    x: root.offsetWidth / 2 + (turned ? vy : vx),
+    y: root.offsetHeight / 2 + (turned ? -vx : vy),
+  };
+}
+
 /** Build the controls inside the HUD. Does nothing on non-touch devices. */
 export function initTouchControls() {
   if (!TOUCH) return;
@@ -69,17 +86,17 @@ export function initTouchControls() {
   zone.addEventListener('pointerdown', e => {
     e.preventDefault();
     try { zone.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ }
-    const box = zone.getBoundingClientRect();
-    origin = { x: e.clientX, y: e.clientY };
+    origin = toGame(e);
     base.classList.add('active');
-    base.style.left = `${e.clientX - box.left}px`;
-    base.style.top = `${e.clientY - box.top}px`;
+    base.style.left = `${origin.x - zone.offsetLeft}px`;
+    base.style.top = `${origin.y - zone.offsetTop}px`;
   });
 
   zone.addEventListener('pointermove', e => {
     if (!origin) return;
     const radius = $('#game-root').clientHeight * STICK_RADIUS;
-    let x = (e.clientX - origin.x) / radius, y = (e.clientY - origin.y) / radius;
+    const p = toGame(e);
+    let x = (p.x - origin.x) / radius, y = (p.y - origin.y) / radius;
     const len = Math.hypot(x, y);
     if (len > 1) { x /= len; y /= len; }
     knob.style.transform = `translate(${x * radius}px, ${y * radius}px)`;

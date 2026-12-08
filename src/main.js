@@ -24,7 +24,6 @@ async function start() {
     document.fonts.load('16px "VT323"'),
   ]).catch(() => { /* fall back to monospace; not fatal */ });
 
-  document.getElementById('rotate').textContent = content.ui.touch.rotate;
   document.getElementById('footer-text').textContent = content.ui.footer;
   document.getElementById('footer-link').textContent = content.ui.footerLinkLabel;
   document.getElementById('footer-link').href = content.ui.footerLink;
