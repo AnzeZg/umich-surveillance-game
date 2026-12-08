@@ -37,7 +37,7 @@ export async function loadContent(url = 'content/content.json') {
   }
 
   const review = countNeedsReview(data);
-  if (review) console.info(`[content] ${review} item(s) are marked "needsReview" — see REVIEW_CHECKLIST.md`);
+  if (review) console.info(`[content] ${review} item(s) are marked "needsReview" and still need a fact-check`);
 
   content = data;
   return data;

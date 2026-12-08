@@ -1,2 +1,7 @@
 .DS_Store
 .claude/
+
+# Team working docs stay local; only the README and credits are published
+*.md
+!README.md
+!CREDITS.md
